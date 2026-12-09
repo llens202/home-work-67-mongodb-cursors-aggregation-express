@@ -55,8 +55,9 @@
 Склонуй репозиторій домашнього завдання з GitHub і перейди до папки проєкту:
 
 ```bash
-git clone <URL-репозиторію-67.1>
-cd <назва-папки-проєкту>
+git clone https://github.com/llens202/home-work-67-mongodb-cursors-aggregation-express
+
+cd home-work-67-mongodb-cursors-aggregation-express
 ```
 
 Заміни заповнювачі на фактичну адресу репозиторію та назву його папки.
