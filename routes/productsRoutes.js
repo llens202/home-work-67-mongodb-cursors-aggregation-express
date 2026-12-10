@@ -9,7 +9,8 @@ import {
     deleteProduct,
     deleteManyProducts,
     getProductsWithCursor,
-    getProductsStats
+    getProductsStats,
+    getOutOfStockProducts
 } from '../controllers/productsController.js';
 
 const router = express.Router();
@@ -17,6 +18,7 @@ const router = express.Router();
 router.post('/', createProduct);
 router.get('/', getProducts);
 router.get('/cursor', getProductsWithCursor);
+router.get('/out-of-stock', getOutOfStockProducts);
 router.get('/stats', getProductsStats);
 router.post('/bulk', createProducts);
 router.patch('/update-many', updateManyProducts);

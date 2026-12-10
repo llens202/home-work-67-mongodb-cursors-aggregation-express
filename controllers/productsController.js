@@ -181,7 +181,6 @@ export const getProductsWithCursor = async (req, res, next) => {
         let totalProducts = 0;
 
         for await (const product of cursor) {
-            console.log(product.name);
             totalProducts++;
         }
 
@@ -196,6 +195,29 @@ export const getProductsWithCursor = async (req, res, next) => {
     }
 };
 
+export const getOutOfStockProducts = async (req, res, next) => {
+    let cursor;
+
+    try {
+        cursor = db.collection('products').find({ quantity: 0 });
+
+        let totalProducts = 0;
+
+        for await (const product of cursor) {
+            totalProducts++;
+        }
+
+        res.status(200).json({
+            message: 'Out of stock products processed successfully',
+            totalProducts,
+        })
+
+    } catch(error) {
+        next(error);
+    } finally { 
+        await cursor?.close();
+    }
+};
 
 export const getProductsStats = async (req, res, next) => {
     try {
